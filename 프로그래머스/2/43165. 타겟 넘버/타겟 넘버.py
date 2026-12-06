@@ -1,12 +1,14 @@
-from functools import lru_cache
-
 def solution(numbers, target):
+    answer = 0
     n=len(numbers)
     
-    @lru_cache(maxsize=None)
-    def dfs(index,total):
-        if index==n:
-            return 1 if total==target else 0
-        
-        return dfs(index+1, total+numbers[index]) + dfs(index+1, total-numbers[index])
+    def dfs (idx, total):
+        if idx==n:
+            if total==target:
+                return 1
+            else:
+                return 0
+        plus=dfs(idx+1, total+numbers[idx])
+        minus=dfs(idx+1, total-numbers[idx])
+        return plus+minus
     return dfs(0,0)
