@@ -1,26 +1,28 @@
 from collections import deque
+
 def solution(begin, target, words):
+    answer = 0
     if target not in words:
         return 0
     
-    queue=deque()
-    queue.append((begin,0))
-    visited=set()
-    visited.add(begin)
+    def diff(a,b):
+        count=0
+        for i in range(len(a)):
+            if a[i]!=b[i]:
+                count+=1
+        return count==1
     
-    while queue:
-        word,step=queue.popleft()
-        if word==target:
-            return step
+    dist={}
+    dist[begin]=0
+    q=deque([begin])
+    
+    while q:
+        cur=q.popleft()
+        if cur == target:
+            break
         for w in words:
-            if w not in visited and diff_one(word,w):
-                visited.add(w)
-                queue.append((w,step+1))
-    return 0
+            if w not in dist and diff(cur, w):
+                dist[w]=dist[cur]+1
+                q.append(w)
 
-def diff_one(a,b):
-    count=0
-    for i in range(len(a)):
-        if a[i]!=b[i]:
-            count+=1
-    return count ==1
+    return dist.get(target,0)
