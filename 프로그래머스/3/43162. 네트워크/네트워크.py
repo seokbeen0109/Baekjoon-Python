@@ -1,12 +1,12 @@
 def solution(n, computers):
+    answer = 0
     visited=[False]*n
-    answer=0
     
-    def dfs(node):
-        visited[node]=True
-        for other in range(n):
-            if computers[node][other] ==1 and not visited[other]:
-                dfs(other)
+    def dfs(cur):
+        visited[cur]=True
+        for nxt in range(n):
+            if computers[cur][nxt]==1 and not visited[nxt]:
+                dfs(nxt)
                 
     for i in range(n):
         if not visited[i]:
