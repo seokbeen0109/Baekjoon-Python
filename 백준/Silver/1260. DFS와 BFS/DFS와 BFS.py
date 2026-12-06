@@ -1,40 +1,44 @@
-# https://www.acmicpc.net/problem/1260
+import sys
+input = sys.stdin.readline
 from collections import deque
-n, m, v = list(map(int, input().split()))
+sys.setrecursionlimit(10**6)
 
-def dfs(graph,v,visited):
-    visited[v]=True
-    print(v, end=' ')
+n,m,v=map(int, input().split())
 
-    for i in graph[v]:
-        if not visited[i]:
-            dfs(graph,i,visited)
-
-def bfs(graph, v, visited):
-    queue=deque([v])
-    visited[v]=True
-    while queue:
-        v=queue.popleft()
-        print(v, end=' ')
-
-        for i in graph[v]:
-            if not visited[i]:
-                queue.append(i)
-                visited[i]=True
-
-
-graph = [[] for _ in range(n + 1)]
+graph=[[] for _ in range(n+1)]
 for _ in range(m):
-    a, b = map(int, input().split())
+    a,b=map(int, input().split())
     graph[a].append(b)
     graph[b].append(a)
 
-for i in range(1, n + 1): # 번호가 낮은 노드부터 방문하도록 sort
-    graph[i].sort()
+for adj in graph:
+    adj.sort()
 
-visited_dfs=[False]*(n+1)
-visited_bfs=[False]*(n+1)
+dvisited=[False]*(n+1)
+bvisited=[False]*(n+1)
 
-dfs(graph,v,visited_dfs)
-print()
-bfs(graph,v,visited_bfs)
+dfsa=[]
+bfsa=[]
+
+def dfs(cur):
+    dvisited[cur]=True
+    dfsa.append(cur)
+    for nxt in graph[cur]:
+        if dvisited[nxt]==False:
+            dfs(nxt)
+
+dfs(v)
+print(*dfsa)
+
+bvisited[v]=True
+q=deque([v])
+
+while q:
+    cur=q.popleft()
+    bfsa.append(cur)
+    for nxt in graph[cur]:
+        if bvisited[nxt]==False:
+            bvisited[nxt]=True
+            q.append(nxt)
+
+print(*bfsa)
