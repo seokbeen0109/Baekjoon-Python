@@ -1,28 +1,19 @@
 from collections import deque
-
 def solution(maps):
-    n=len(maps)
-    m=len(maps[0])
+    answer = 0
+    dist=[[-1]*len(maps[0]) for _ in range(len(maps))]
+    dist[0][0]=1
     
-    visited=[[False]*m for _ in range(n)]
-    queue=deque()
-    queue.append((0,0,1))
-    visited[0][0]=True
+    q=deque([(0,0)])
+    dr=[-1,1,0,0]
+    dc=[0,0,-1,1]
     
-    dx=[-1,1,0,0]
-    dy=[0,0,-1,1]
-    
-    while queue:
-        x,y,dist=queue.popleft()
-        if x==n-1 and y==m-1:
-            return dist
-        
-        for i in range(4):
-            nx,ny=x+dx[i], y+dy[i]
-            
-            if 0<= nx <n and 0<=ny<m:
-                if maps[nx][ny]==1 and not visited[nx][ny]:
-                    visited[nx][ny]=True
-                    queue.append((nx,ny,dist+1))
-
-    return -1
+    while q:
+        r,c=q.popleft()
+        for d in range(4):
+            nr,nc=r+dr[d], c+dc[d]
+            if 0<=nr<len(maps) and 0<=nc<len(maps[0]) and maps[nr][nc]==1 and dist[nr][nc]==-1:
+                dist[nr][nc]=dist[r][c]+1
+                q.append((nr,nc))
+    answer=dist[len(maps)-1][len(maps[0])-1]
+    return answer
